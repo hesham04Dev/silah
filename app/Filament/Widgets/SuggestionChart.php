@@ -10,7 +10,11 @@ use Flowframe\Trend\TrendValue;
 class SuggestionChart extends ChartWidget
 {
     protected static ?int $sort = 4;
-    protected  ?string $heading = 'Suggestions by Status';
+    // protected  ?string $heading = 'Suggestions by Status';
+
+     public function getHeading(): string {
+        return ___("suggestions_by_status");
+    }
 
     protected function getData(): array
     {
@@ -37,7 +41,7 @@ class SuggestionChart extends ChartWidget
                 ->count();
 
             $datasets[] = [
-                'label' => ucfirst($status),
+                'label' => ___($status),
                 'data' => $data->map(fn (TrendValue $value) => $value->aggregate),
                 'borderColor' => $colors[$status],
             ];
@@ -45,7 +49,8 @@ class SuggestionChart extends ChartWidget
 
         return [
             'datasets' => $datasets,
-            'labels' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            'labels' => [___('Jan'), ___('Feb'), ___('Mar'), ___('Apr'), ___('May'), 
+        ___('Jun'), ___('Jul'), ___('Aug'), ___('Sep'), ___('Oct'), ___('Nov'), ___('Dec')],
         ];
     }
 

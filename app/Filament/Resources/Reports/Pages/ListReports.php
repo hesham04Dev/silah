@@ -18,8 +18,8 @@ class ListReports extends ListRecords
     {
         $headers = [];
         if(auth()->user()->isAdmin()){
-        $headers[] =Action::make('view_docs')
-                ->label("Kanboard View") 
+        $headers[] =Action::make('kanboard')
+                ->label(___("kanboard_view")) 
                 ->url('./reports/board') 
                 ->icon('heroicon-o-view-columns');}
 
@@ -31,19 +31,19 @@ class ListReports extends ListRecords
      public function getTabs(): array
     {
         return [
-            'all' => Tab::make('All Suggestions'),
+            'all' => Tab::make('All')->label(___('all')),
             
-            'open' => Tab::make('Open')
+            'open' => Tab::make('Open')->label(___("open"))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', 'open'))
                 ->badge(Report::where('status', 'open')->count())
                 ->badgeColor('warning'),
 
-            'investigating' => Tab::make('Investigating')
+            'investigating' => Tab::make('Investigating')->label(___("investigating"))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', 'investigating'))
                 ->badge(Report::where('status', 'investigating')->count())
                 ->badgeColor('info'),
 
-            'resolved' => Tab::make('Resolved')
+            'resolved' => Tab::make('Resolved')->label(___("resolved"))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', 'resolved'))
                 ->badge(Report::where('status', 'resolved')->count())
                 ->badgeColor('success'),

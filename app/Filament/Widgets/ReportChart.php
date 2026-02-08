@@ -9,8 +9,11 @@ use Flowframe\Trend\TrendValue;
 
 class ReportChart extends ChartWidget
 {
-    protected ?string $heading = 'Report Chart';
+    // protected ?string $heading = 'Report Chart';
 
+    public function getHeading(): string {
+        return ___("reports_charts");
+    }
    
     protected static ?int $sort = 5;
     
@@ -39,7 +42,7 @@ class ReportChart extends ChartWidget
                 ->count();
 
             $datasets[] = [
-                'label' => ucfirst($status),
+                'label' => ___($status),
                 'data' => $data->map(fn (TrendValue $value) => $value->aggregate),
                 'borderColor' => $colors[$status],
             ];
@@ -47,7 +50,8 @@ class ReportChart extends ChartWidget
 
         return [
             'datasets' => $datasets,
-            'labels' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            'labels' => [___('Jan'), ___('Feb'), ___('Mar'), ___('Apr'), ___('May'), 
+        ___('Jun'), ___('Jul'), ___('Aug'), ___('Sep'), ___('Oct'), ___('Nov'), ___('Dec')],
         ];
     }
 

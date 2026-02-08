@@ -15,16 +15,22 @@ class PerkForm
         return $schema
             ->components([
                 Toggle::make('is_enabled')
+                    ->label(___("enabled"))
                     ->required()
+                    ->columnSpanFull()
                     ->disabled(!auth()->user()->isAdmin())
                     ->default(true),
+                TextInput::make('category')
+                    ->label(___("category"))
+                    ->required(),
                 TextInput::make('title')
+                    ->label(___("title"))
                     ->required(),
                 Textarea::make('content')
+                    ->label(___("content"))
                     ->required()
                     ->columnSpanFull(),
-                TextInput::make('category')
-                    ->required(),
+                
                 Hidden::make('user_id')
                     ->default(auth()->id()),
             ]);

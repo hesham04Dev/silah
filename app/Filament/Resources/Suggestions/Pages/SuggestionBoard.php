@@ -13,6 +13,11 @@ class SuggestionBoard extends BoardResourcePage
 {
     protected static string $resource = SuggestionResource::class;
 
+    public  function getTitle(): string
+    {
+        return ___("suggestions_board");
+    }
+
     public function board(Board $board): Board
     {
         return $board
@@ -21,10 +26,10 @@ class SuggestionBoard extends BoardResourcePage
             ->columnIdentifier('status')
             ->positionIdentifier('position') // Enable drag-and-drop with position field
             ->columns([
-                Column::make('pending')->label('To Do')->color('gray'),
-                Column::make('planned')->label('In Progress')->color('blue'),
-                Column::make('done')->label('Completed')->color('green'),
-                Column::make('rejected')->label('Rejected')->color('red'),
+                Column::make('pending')->label(___('To Do'))->color('gray'),
+                Column::make('planned')->label(___('In Progress'))->color('blue'),
+                Column::make('done')->label(___('Completed'))->color('green'),
+                Column::make('rejected')->label(___('Rejected'))->color('red'),
             ]);
     }
 

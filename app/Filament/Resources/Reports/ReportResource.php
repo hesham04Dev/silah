@@ -31,8 +31,18 @@ class ReportResource extends Resource
     protected static ?string $recordTitleAttribute = 'Report';
 
     
-    protected static ?string $navigationLabel = 'Reports';
-    protected static ?string $modelLabel = 'Problem Report';
+    // protected static ?string $navigationLabel = 'Reports';
+   
+
+     public static function getModelLabel(): string
+    {
+        return ___('problem_report');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return ___('problem_reports');
+    }
 
     public static function form(Schema $schema): Schema
     {

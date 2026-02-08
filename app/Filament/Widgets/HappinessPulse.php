@@ -16,11 +16,7 @@ class HappinessPulse extends Widget
 
     public function getDynamicMessage(): string
     {
-        $messages = [
-            "If you have anything that reduces your comfort at work, please tell us.",
-            "Your comfort at work is our responsibility.",
-            "How are you feeling today? Your feedback helps us grow.",
-        ];
+        $messages = ___("motivational_messages");
         
         return $messages[array_rand($messages)];
     }
@@ -53,8 +49,8 @@ class HappinessPulse extends Widget
     protected function sendThanks()
     {
         Notification::make()
-            ->title('Feedback Received')
-            ->body('Thank you for helping us make this a better place to work.')
+            ->title(___('Feedback Received'))
+            ->body(___('thank_helping_make_better_place_work'))
             ->success()
             ->send();
     }

@@ -15,11 +15,12 @@ class UserForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->label(___("name"))
                     ->required()
                     ->maxLength(255),
 
                 TextInput::make('email')
-                    ->label('Email address')
+                    ->label(___("email"))
                     ->email()
                     ->required()
                     ->unique(ignoreRecord: true)
@@ -28,7 +29,7 @@ class UserForm
                 // Password field with logic for Create vs Edit
                 TextInput::make('password')
                     ->password()
-                    ->label('Password')
+                    ->label(___("password"))
                     // Required only when creating a new employee
                     ->required(fn (string $context): bool => $context === 'create')
                     // Don't overwrite existing password if the field is left empty on edit
@@ -39,26 +40,28 @@ class UserForm
                     ->revealable(), // Adds a "show password" eye icon
 
                 Select::make('role')
+                    ->label(___("role"))
                     ->options([
-                        'admin' => 'Admin',
-                        'employee' => 'Employee',
+                        'admin' => ___('Admin'),
+                        'employee' => ___('Employee'),
                     ])
                     ->required()
                     ->default('employee'),
 
                 Select::make('department_id')
+                    ->label(___("department"))
                     ->relationship(name: 'department', titleAttribute: 'name')
                     ->createOptionForm([
                         TextInput::make('name')
+                            ->label(___("name"))
                             ->required(),
                     ])
                     ->searchable()
                     ->preload(),
 
                 Toggle::make('is_enabled')
-                    ->label('Has left the company?')
-                    ->helperText('Toggle this if the employee is no longer active.')
-                    ->default(false),
+                    ->label(___("enabled"))
+                    ->default(true),
             ]);
     }
 }

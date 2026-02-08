@@ -8,6 +8,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
+use App\Filament\Resources\Custom\CommentAction;
+use App\Filament\Resources\Custom\LikeAction;
 
 use Filament\Tables\Table;
 
@@ -18,12 +20,15 @@ class SuggestionsTable
         return $table
             ->columns([
                 TextColumn::make('title')
+                ->label(___("title"))
             ->searchable()
             ->sortable(),
         TextColumn::make('user.name')
-            ->label('Suggested By')
+            ->label(___("Suggested By"))
             ->sortable(),
             TextColumn::make('status')
+            ->label(___("status"))
+            ->formatStateUsing(fn (string $state): string => __($state))
             ->colors([
                 'warning' => 'pending',
                 'primary' => 'planned',
@@ -31,7 +36,8 @@ class SuggestionsTable
                 'danger' => 'rejected',
             ]),
             TextColumn::make('likes_count')
-                ->label('Likes')
+                ->label(___("likes"))
+                
                 ->badge()
                 ->color('success')
                 ->sortable(), 
@@ -40,21 +46,8 @@ class SuggestionsTable
                 //
             ])
             ->recordActions([
-                Action::make('like')
-                ->label(fn ($record) => $record->isLikedBy(auth()->user()) ? 'Unlike' : 'Like')
-                ->icon(fn ($record) => $record->isLikedBy(auth()->user()) ? 'heroicon-s-hand-thumb-up' : 'heroicon-o-hand-thumb-up')
-                ->color(fn ($record) => $record->isLikedBy(auth()->user()) ? 'danger' : 'success')
-                ->action(function ($record) {
-                    $user = auth()->user();
-                    
-                    if ($record->isLikedBy($user)) {
-                        // Unlike: Remove the record
-                        $record->likes()->where('user_id', $user->id)->delete();
-                    } else {
-                        // Like: Create the record
-                        $record->likes()->create(['user_id' => $user->id]);
-                    }
-                }),
+                LikeAction::make(),
+                CommentAction::make(),
                 ViewAction::make(),
                 EditAction::make(),
             ])

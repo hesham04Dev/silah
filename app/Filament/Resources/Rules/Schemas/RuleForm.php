@@ -15,11 +15,14 @@ class RuleForm
         return $schema
             ->components([
                 TextInput::make('title')
+                    ->label(___("title"))
                     ->required(),
                 Textarea::make('content')
+                ->label(___("content"))
                     ->required()
                     ->columnSpanFull(),
                 Toggle::make('is_enabled')
+                ->label(___("enabled"))
                     ->required(),
                 Hidden::make('user_id')
             ->default(auth()->id()),

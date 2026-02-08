@@ -23,6 +23,16 @@ class RuleResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Rule';
 
+    public static function getModelLabel(): string
+    {
+        return ___('rule');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return ___('rules');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return RuleForm::configure($schema);

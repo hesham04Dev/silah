@@ -12,6 +12,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
+use App\Filament\Resources\Custom\CommentAction;
+use App\Filament\Resources\Custom\LikeAction;
 class PerksTable
 {
     public static function configure(Table $table): Table
@@ -20,24 +22,30 @@ class PerksTable
             ->modifyQueryUsing(fn (Builder $query) => PerksTable::removeDisabled($query))
             ->columns([
                 TextColumn::make('title')
+                    ->label(___("title"))
                     ->searchable(),
                 TextColumn::make('category')
+                    ->label(___("category"))
                     ->searchable(),
                 IconColumn::make('is_enabled')
+                    ->label(___("category"))
                     ->boolean(),
                 TextColumn::make('user.name')
+                    ->label(___("employee"))
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('likes_count')
-                    ->label('Likes')
+                    ->label(___('likes'))
                     ->badge()
                     ->color('success')
                     ->sortable(),
                 TextColumn::make('created_at')
+                    ->label(___("created_at"))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->label(___("updated_at"))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -46,21 +54,8 @@ class PerksTable
                 //
             ])
             ->recordActions([
-                Action::make('like')
-                    ->label(fn ($record) => $record->isLikedBy(auth()->user()) ? 'Unlike' : 'Like')
-                    ->icon(fn ($record) => $record->isLikedBy(auth()->user()) ? 'heroicon-s-hand-thumb-up' : 'heroicon-o-hand-thumb-up')
-                    ->color(fn ($record) => $record->isLikedBy(auth()->user()) ? 'danger' : 'success')
-                    ->action(function ($record) {
-                        $user = auth()->user();
-
-                        if ($record->isLikedBy($user)) {
-                            // Unlike: Remove the record
-                            $record->likes()->where('user_id', $user->id)->delete();
-                        } else {
-                            // Like: Create the record
-                            $record->likes()->create(['user_id' => $user->id]);
-                        }
-                    }),
+                CommentAction::make(),
+                LikeAction::make(),
                 ViewAction::make(),
                 EditAction::make(),
             ])

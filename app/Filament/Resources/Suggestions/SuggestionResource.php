@@ -31,6 +31,16 @@ class SuggestionResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Suggestion';
 
+    public static function getModelLabel(): string
+    {
+        return ___('suggestion');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return ___('suggestions');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return SuggestionForm::configure($schema);

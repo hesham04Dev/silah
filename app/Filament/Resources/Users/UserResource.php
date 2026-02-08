@@ -22,6 +22,16 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'User';
 
+     public static function getModelLabel(): string
+    {
+        return ___('user');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return ___('users');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return UserForm::configure($schema);

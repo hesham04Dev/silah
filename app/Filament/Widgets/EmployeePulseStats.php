@@ -42,25 +42,29 @@ class EmployeePulseStats extends BaseWidget
         // dd(number_format($myStats->my_avg_enps ?? 0) ."/10");
         $stats = [];
         if (auth()->user()->isAdmin()) {
-            $stats[] = Stat::make('Company eNPS', $currentEnps)
-                ->description('Overall team loyalty')
+            $stats[] = Stat::make('company_enps', $currentEnps)
+                ->label(___('company_enps'))
+                ->description(___('Overall team loyalty'))
                 ->descriptionIcon($currentEnps > 0 ? 'heroicon-m-arrow-trending-up' : 'heroicon-m-arrow-trending-down')
                 ->chart($this->getLastEnps()) // Dynamic trend
                 ->color($currentEnps > 30 ? 'success' : 'warning');
-            $stats[] = Stat::make('Company Happiness', number_format($globalStats->avg_mood, 1).' / 5')
-                ->description('Organization average')
+            $stats[] = Stat::make('company_happiness', number_format($globalStats->avg_mood, 1).' / 5')
+                ->description(___('Organization average'))
+                ->label(___("company_happiness"))
                 ->chart($this->getLastMood())
                 ->color('info');
         }
-        $stats[] = Stat::make('My Recommendation', (number_format($myStats->my_avg_enps ?? 0, 1)).' / 10')
-            ->description('Your average loyalty score')
+        $stats[] = Stat::make('my_recommendation', (number_format($myStats->my_avg_enps ?? 0, 1)).' / 10')
+            ->description(___('Your average loyalty score'))
+            ->label(___("my_recommendation"))
             ->descriptionIcon('heroicon-m-user')
             
             ->chart($this->getMyLastEnps($userId))
             ->color('gray');
 
-        $stats[] = Stat::make('My Happiness', number_format($myStats->my_avg_mood ?? 0, 1).' / 5')
-            ->description('Your personal trend')
+        $stats[] = Stat::make('my_happiness', number_format($myStats->my_avg_mood ?? 0, 1).' / 5')
+            ->description(___('Your personal trend'))
+            ->label(___("my_happiness"))
             ->descriptionIcon('heroicon-m-face-smile')
             
             ->chart($this->getMyLastMood($userId))

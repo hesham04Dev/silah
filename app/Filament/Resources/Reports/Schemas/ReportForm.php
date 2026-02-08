@@ -16,17 +16,27 @@ class ReportForm
         return $schema
     ->components([
         Select::make('category')
+            ->label(___("category"))
             ->options([
-                'safety' => 'Safety & Health',
-                'harassment' => 'Harassment/Bullying',
-                'tech' => 'Technical/Tools',
-                'culture' => 'Company Culture',
-                'other' => 'Other',
+                'safety' => ___('Safety & Health'),
+                'harassment' => ___('Harassment/Bullying'),
+                'tech' => ___('Technical/Tools'),
+                'culture' => ___('Company Culture'),
+                'other' => ___('Other'),
             ])
             ->required(),
-
+        Select::make('status')
+            ->label(___("status"))
+            ->options([
+                'open' => ___('Open'),
+                'investigating' => ___('Investigating'),
+                'resolved' => ___('Resolved'),
+            ])
+            ->default('open')
+            ->hidden(fn () => auth()->user()->isAdmin()) 
+            ->required(),
         Textarea::make('content')
-            ->label('Describe the issue')
+            ->label(___('Describe the issue'))
             ->required()
             ->columnSpanFull(),
 
@@ -38,15 +48,7 @@ class ReportForm
 
         // Employees don't change status, Admins do. 
         // We show it only if the user is an admin.
-        Select::make('status')
-            ->options([
-                'open' => 'Open',
-                'investigating' => 'Investigating',
-                'resolved' => 'Resolved',
-            ])
-            ->default('open')
-            ->hidden(fn () => auth()->user()->isAdmin()) 
-            ->required(),
+        
     ]);
     }
 }

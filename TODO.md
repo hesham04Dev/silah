@@ -95,9 +95,9 @@ Goal: Make it look like a real product and add communication.
 - [ ] change the name of report from report to Problem or request or idk
 
 
-- [ ] add enps and related ..... in home emp
+- [x] add enps and related ..... in home emp
 - [ ] serch for a way for icon only menu
-- [ ] build dashboard for admin and others but for emp show the enps and others (may also for the admin)
+- [x] build dashboard for admin and others but for emp show the enps and others (may also for the admin)
 
 - [ ] re arrange the widget in the dashboard
 - [ ] replace the enps with stat with inline chart
@@ -110,9 +110,16 @@ Goal: Make it look like a real product and add communication.
 
 -------------
 
-- [ ] see the infolists and see how to comments
-- [ ] improve the security (move the user id , is enabled ... to before insert)
+- [x] see the infolists and see how to comments not in tables
+- [ ] add cards view and table view
+- [ ] see what to do with the kanban board (to limit the cards)
 
+- [ ] do a full test
+- [ ] improve the security (move the user id , is enabled ... to before insert)
+- [x] add arabic to it
+- [ ] add type to suggestion
+- [ ] add condition for the reports (all new reports appears in the next day to the admin)
+- [ ] add link to rule in suggestion in code 
 
 
     

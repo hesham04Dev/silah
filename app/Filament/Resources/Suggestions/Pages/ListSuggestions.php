@@ -19,7 +19,7 @@ class ListSuggestions extends ListRecords
         $headers = [];
         if(auth()->user()->isAdmin()){
         $headers[] =   Action::make('kanboard_view')
-                ->label("Kanboard View") 
+                ->label(___("kanboard_view")) 
                 ->url('./suggestions/board') 
                 ->icon('heroicon-o-view-columns');}
 
@@ -30,24 +30,28 @@ class ListSuggestions extends ListRecords
     public function getTabs(): array
     {
         return [
-            'all' => Tab::make('All Suggestions'),
+            'all' => Tab::make(___('all_suggestions')),
             
             'pending' => Tab::make('Pending')
+                ->label(___("pending"))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', 'pending'))
                 ->badge(Suggestion::where('status', 'pending')->count())
                 ->badgeColor('warning'),
 
             'planned' => Tab::make('Planned')
+                ->label(___("planned"))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', 'planned'))
                 ->badge(Suggestion::where('status', 'planned')->count())
                 ->badgeColor('info'),
 
             'done' => Tab::make('Implemented')
+                ->label(___("implemented"))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', 'done'))
                 ->badge(Suggestion::where('status', 'done')->count())
                 ->badgeColor('success'),
 
             'rejected' => Tab::make('Rejected')
+                ->label(___("rejected"))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', 'rejected'))
                 ->badge(Suggestion::where('status', 'rejected')->count())
                 ->badgeColor('danger'),

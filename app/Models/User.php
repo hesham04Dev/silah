@@ -24,7 +24,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-        'department_id'
+        'department_id',
+        'locale',
     ];
 
     /**
@@ -71,5 +72,10 @@ class User extends Authenticatable
 
     public function department(){
         return $this->belongsTo(Department::class);
+    }
+
+    public function setLocale($locale){
+        $this->locale = $locale;
+        $this->save();
     }
 }

@@ -24,6 +24,16 @@ class PerkResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Perk';
 
+    public static function getModelLabel(): string
+    {
+        return ___('feature');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return ___('perks');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return PerkForm::configure($schema);
@@ -37,14 +47,14 @@ class PerkResource extends Resource
     public static function getRelations(): array
     {
         return [
-            CommentsRelationManager::class
+            CommentsRelationManager::class,
         ];
     }
 
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
-            ->withCount('likes') 
+            ->withCount('likes')
             ->orderBy('likes_count', 'desc');
     }
 
